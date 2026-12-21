@@ -7,8 +7,8 @@
  */
 
 export const SITE_URL = 'https://www.yogapriyanshi.com';
-const OG_IMAGE = `${SITE_URL}/og-image.jpg?v=3`;
-const OG_IMAGE_ALT = 'YogaPriyanshi: Connect with your body. Yoga with Priyanshi in Dubai.';
+const OG_IMAGE = `${SITE_URL}/og-image.jpg?v=4`;
+const OG_IMAGE_ALT = 'The YogaPriyanshi dancer logo with the words Start your fitness journey with me, beside Priyanshi with her hands together and eyes closed.';
 
 export interface PageMeta {
   title: string;
