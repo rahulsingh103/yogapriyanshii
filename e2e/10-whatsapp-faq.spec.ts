@@ -204,6 +204,7 @@ test('booking confirmation offers WhatsApp with the class and time, never the to
 test('reduced motion: answers appear without movement', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await openHome(page);
+  await pastHero(page); // The button is hidden over the hero.
   await expect(chatButton(page)).toBeVisible();
 
   const faq = page.locator('#faq');

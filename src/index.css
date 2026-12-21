@@ -25,7 +25,7 @@
 
   /* Palette B (owner-approved 2026-11-14): off-white page and a soft sage hero panel. No red (owner removed it). */
   --color-sage-soft: #dfe6d6;
-  --color-sage-tile: #c9d6bd; /* the logo tile (owner-approved 2026-11-14), with the mark in ink */
+  --color-sage-tile: #c9d6bd; /* the favicon tile and the opening dance's screen, with the mark in ink */
 
   /* States */
   --color-success: #3f6f55;
@@ -197,6 +197,9 @@ h1, h2, h3 {
   .word-fade .wf-word,
   .word-fade .wf-after { animation: none; opacity: 1; filter: none; transform: none; }
 }
+
+/* The opening dance covers the hero: its words wait, then fade in as the logo lands (src/lib/flow-dance.ts). */
+html[data-opener="dance"] .word-fade :is(.wf-word, .wf-after) { animation-play-state: paused; }
 
 /* Buddha loader (approved option B): he breathes, the petal ring turns. */
 .buddha-breathe { transform-origin: 50% 90%; animation: buddha-breathe 4s ease-in-out infinite; }

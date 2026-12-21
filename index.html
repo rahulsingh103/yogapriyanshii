@@ -32,11 +32,34 @@
     <link rel="preload" as="font" type="font/woff2" crossorigin href="./node_modules/@fontsource/italiana/files/italiana-latin-400-normal.woff2" />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="./node_modules/@fontsource/figtree/files/figtree-latin-400-normal.woff2" />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="./node_modules/@fontsource/figtree/files/figtree-latin-600-normal.woff2" />
+    <!-- Which opening plays, decided before anything paints: the logo's dance on the first plain homepage load of
+         the visit (src/lib/opener.ts), the Buddha below otherwise. Tracking tags on a shared link don't count as
+         "not plain". This file is copied to every page, so it checks the path itself. The visit is noted first:
+         if storage is blocked that line throws and the Buddha plays. Static text only, so a CSP hash can cover it. -->
+    <script>
+      try {
+        if (location.pathname === '/' && !location.hash && !sessionStorage.getItem('yp-intro') &&
+            !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+            Array.from(new URLSearchParams(location.search).keys()).every(function (key) {
+              return /^(utm_.+|fbclid|gclid|igsh|igshid|srsltid|gad_.+|gbraid|wbraid|msclkid|ttclid)$/.test(key);
+            })) {
+          sessionStorage.setItem('yp-intro', '1');
+          document.documentElement.dataset.opener = 'dance';
+          // Very slow or broken load: after 5s without the app, the Buddha comes back instead of an empty screen.
+          setTimeout(function () {
+            if (!document.getElementById('root').firstChild) delete document.documentElement.dataset.opener;
+          }, 5000);
+        }
+      } catch (e) {}
+    </script>
     <!-- Critical styles for the opening preloader, inline so it looks right before the main CSS or JS arrives. -->
     <style>
       #preloader { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; align-content: center; gap: 16px;
         background: var(--color-bg, #f7f5ef); transition: opacity .6s cubic-bezier(.2,.7,.2,1), visibility .6s; }
       #preloader.is-done { opacity: 0; visibility: hidden; }
+      #preloader .preloader-art { position: relative; display: inline-grid; place-items: center; width: 116px; height: 116px; }
+      html[data-opener] #preloader { background: var(--color-sage-tile, #c9d6bd); }
+      html[data-opener] #preloader > * { display: none; }
       #preloader .preloader-label { font-family: "Italiana", "Didot", Georgia, serif; font-size: 24px; color: var(--color-accent-text, #3f5a4d); }
       #preloader .buddha-breathe { transform-origin: 50% 90%; animation: buddha-breathe 4s ease-in-out infinite; }
       #preloader .buddha-ring { transform-origin: 50% 50%; animation: buddha-turn 10s linear infinite; }
@@ -50,7 +73,7 @@
     <!-- Opening preloader: a small breathing Buddha with a turning petal ring. Static markup so it shows before JS;
          App.tsx fades it out once React has rendered. Mirrors src/components/BuddhaLoader.tsx. -->
     <div id="preloader" role="status" aria-label="Loading YogaPriyanshi">
-      <span style="position:relative;display:inline-grid;place-items:center;width:116px;height:116px" aria-hidden="true">
+      <span class="preloader-art" aria-hidden="true">
         <svg class="buddha-ring" viewBox="0 0 140 140" width="116" height="116" style="position:absolute;inset:0">
           <g fill="none" style="stroke:var(--color-accent, #4e6b5d)" stroke-width="1.4" opacity=".55">
             <path d="M70 6 q8 10 0 20 q-8 -10 0 -20Z"/><path d="M70 114 q8 10 0 20 q-8 -10 0 -20Z"/>

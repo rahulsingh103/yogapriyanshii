@@ -6,6 +6,7 @@ import { Menu } from '@/components/animate-ui/icons/menu';
 import { X } from '@/components/animate-ui/icons/x';
 import { cn } from '@/lib/utils';
 import { isPlainClick } from '@/hooks/use-route';
+import { replayOnHover } from '@/lib/opener';
 import type { AccountView } from '@/types';
 import { LogoMark } from './LogoMark';
 
@@ -157,9 +158,12 @@ export function Header({ account, accountChecking, onOpenAccount, onOpenCancel, 
         {/* From 1080px a 1fr / auto / 1fr grid with even padding, so the links sit on the pill's true centre
             however wide the two sides are (the logo's extra inset is its own margin). */}
         <div className="pl-4 pr-2.5 min-[640px]:pl-5 h-16 flex items-center justify-between gap-4 min-[1080px]:grid min-[1080px]:grid-cols-[1fr_auto_1fr] min-[1080px]:pl-2.5">
-          <a ref={logoRef} href={isHome ? '#home' : '/'} onClick={goHome('#home')} className="inline-flex items-center gap-2.5 min-h-11 font-display text-2xl leading-none text-ink min-[1080px]:justify-self-start min-[1080px]:ml-2.5">
-            <LogoMark className="size-9 shrink-0" />
-            YogaPriyanshi
+          <a ref={logoRef} href={isHome ? '#home' : '/'} onClick={goHome('#home')} onPointerEnter={replayOnHover} className="inline-flex items-center min-h-11 text-ink min-[1080px]:justify-self-start min-[1080px]:ml-2.5">
+            {/* The opening dance copies this span and lands on it, so its type styles live here, not on the link. */}
+            <span data-flow-logo className="inline-flex items-center gap-2.5 font-display text-2xl leading-none">
+              <LogoMark className="h-[46px] w-auto shrink-0" />
+              <span>YogaPriyanshi</span>
+            </span>
           </a>
 
           <nav aria-label="Main" className="hidden min-[1080px]:flex items-center gap-8">

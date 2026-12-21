@@ -29,6 +29,7 @@ import { MEMBERSHIP } from './constants/membership';
 import { useAccount } from './hooks/use-account';
 import { useScrollToSection } from './hooks/use-smooth-scroll';
 import { devPreviewSource, homeHistoryState, pageHistoryState, useRoute } from './hooks/use-route';
+import { danceIsOpener, playOpener } from './lib/opener';
 import { HOME_META, setDocumentHead } from './lib/page-meta';
 import { CLASS_SLUGS, classPath } from './lib/route';
 import type { PracticeClass } from './constants/classes';
@@ -356,9 +357,11 @@ export default function App() {
 
   // Fade out the opening Buddha preloader (index.html) once the page has rendered: at once on home, and
   // only after the lazy page has mounted elsewhere (P3), so the static HTML never flashes away first.
+  // On a first plain homepage visit the dance opens the site in the Buddha's place (index.html decides).
   const pageReady = readyKey !== null;
   useEffect(() => {
     if (!pageReady) return;
+    if (danceIsOpener()) return playOpener();
     const el = document.getElementById('preloader');
     if (!el) return;
     const fade = window.setTimeout(() => el.classList.add('is-done'), 250);

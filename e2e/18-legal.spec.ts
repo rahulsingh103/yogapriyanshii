@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { plainTest as test, expect } from './helpers';
 import { PRIVACY_EMAIL } from '../src/constants/privacy';
 import { LEGAL_PAGES } from '../src/constants/legal';
 

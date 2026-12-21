@@ -68,9 +68,9 @@ export function Footer({
             <a
               href={isHome ? '#home' : '/'}
               onClick={section()}
-              className="self-start inline-flex items-center gap-3 min-h-11 font-display text-2xl leading-none text-ink"
+              className="self-start inline-flex items-center gap-2.5 min-h-11 font-display text-2xl leading-none text-ink"
             >
-              <LogoMark className="size-10 shrink-0" />
+              <LogoMark className="h-[46px] w-auto shrink-0" />
               YogaPriyanshi
             </a>
             <p className="text-sm leading-[1.5] text-ink-soft max-w-[30ch]">Yoga with Priyanshi in Dubai, UAE. In person and online.</p>

@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
-import { test as plainTest, type APIRequestContext, type CDPSession, type Locator, type Page } from '@playwright/test';
-import { test, expect, stepShooter, openHome, bookingModal, classFinder, uniqueEmail } from './helpers';
+import { type APIRequestContext, type CDPSession, type Locator, type Page } from '@playwright/test';
+import { test, plainTest, expect, stepShooter, openHome, bookingModal, classFinder, uniqueEmail } from './helpers';
 import {
   EMPTY_HEALTH,
   WHATSAPP_URL_CAP,
@@ -242,6 +242,9 @@ test('carousel: the arrows reach the quiz card and the last card, and a drag on 
   await press('Previous classes');
   expect((await position()).left).toBe(0);
 
+  // The mouse can only drag what is on screen, and the page may still be resting above the carousel.
+  await card.scrollIntoViewIfNeeded();
+  await expect(card).toBeInViewport({ ratio: 0.6 });
   const box = (await card.boundingBox())!;
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
   await page.mouse.down();

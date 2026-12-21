@@ -25,8 +25,30 @@ export function uniqueEmail(tag: string) {
   return `e2e-${tag}-${Date.now()}-${Math.floor(Math.random() * 1e4)}@example.com`;
 }
 
+/**
+ * Playwright's own test, plus the opening dance out of the way: each test starts as a later load in the same
+ * visit, the state index.html itself leaves behind. `test.use({ introSeen: false })` gives a real first visit.
+ */
+export const plainTest = base.extend<{ introSeen: boolean; introNote: void }>({
+  introSeen: [true, { option: true }],
+  introNote: [
+    async ({ context, introSeen }, use) => {
+      if (introSeen)
+        await context.addInitScript(() => {
+          try {
+            sessionStorage.setItem('yp-intro', '1');
+          } catch {
+            // Storage is blocked: the dance can't play either.
+          }
+        });
+      await use();
+    },
+    { auto: true },
+  ],
+});
+
 /** Fails the test if the page logs console errors or uncaught exceptions. */
-export const test = base.extend<{ consoleErrors: string[] }>({
+export const test = plainTest.extend<{ consoleErrors: string[] }>({
   consoleErrors: [
     async ({ page }, use) => {
       const errors: string[] = [];
